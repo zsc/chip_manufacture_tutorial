@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>芯片制造全过程教程</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <ul class="nav-list"><li class="active"><a href="index.html">芯片制造全过程教程</a></li><li class=""><a href="chapter1.html">第一章：半导体制造基础概念</a></li><li class=""><a href="chapter2.html">第二章：晶圆厂建设与基础设施</a></li><li class=""><a href="chapter3.html">第三章：前道工艺（Front-End-of-Line, FEOL）</a></li><li class=""><a href="chapter4.html">第四章：后道工艺（Back-End-of-Line, BEOL）</a></li><li class=""><a href="chapter5.html">第五章：测试与质量控制</a></li><li class=""><a href="chapter6.html">第六章：封装厂建设与封装工艺</a></li><li class=""><a href="chapter7.html">第七章：iPhone主芯片诞生全程解析</a></li><li class=""><a href="CLAUDE.html">Untitled</a></li></ul>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">芯片制造全过程教程</h1>
+<h2 id="_2">项目概述</h2>
+<p>本教程为资深程序员和AI科学家提供芯片制造从概念到实践的全面指南。内容涵盖晶圆生产的前道后道工艺、测试验证，以及晶圆厂和封装厂的建设全过程。</p>
+<h2 id="_3">目标受众</h2>
+<ul>
+<li>资深程序员转向硬件领域</li>
+<li>AI科学家需要理解计算硬件基础</li>
+<li>对半导体制造工艺感兴趣的技术人员</li>
+</ul>
+<h2 id="_4">教程结构</h2>
+<h3 id="_5">第一章：半导体制造基础概念</h3>
+<p><strong>chapter1.md</strong></p>
+<ul>
+<li>历史回顾：从贝尔实验室晶体管发明到硅谷崛起</li>
+<li>当代发展：台积电张忠谋与代工模式革命</li>
+<li>半导体物理基础</li>
+<li>晶圆制造概览</li>
+<li>工艺节点与摩尔定律</li>
+<li>制造流程总体架构</li>
+</ul>
+<h3 id="_6">第二章：晶圆厂建设与基础设施</h3>
+<p><strong>chapter2.md</strong></p>
+<ul>
+<li>历史回顾：仙童半导体的硅谷开拓与德州仪器的工业化</li>
+<li>当代发展：三星李在镕的全球化布局与中芯国际崛起</li>
+<li>选址策略与地理因素</li>
+<li>洁净室设计与环境控制</li>
+<li>公用工程系统（水、电、气）</li>
+<li>化学品供应与废料处理系统</li>
+</ul>
+<h3 id="front-end-of-line-feol">第三章：前道工艺（Front-End-of-Line, FEOL）</h3>
+<p><strong>chapter3.md</strong></p>
+<ul>
+<li>历史回顾：英特尔戈登·摩尔与平面工艺突破</li>
+<li>当代发展：ASML CEO Peter Wennink与EUV光刻革命</li>
+<li>光刻技术（Lithography）</li>
+<li>刻蚀工艺（Etching）</li>
+<li>薄膜沉积（Deposition）</li>
+<li>离子注入（Ion Implantation）</li>
+<li>化学机械平坦化（CMP）</li>
+</ul>
+<h3 id="back-end-of-line-beol">第四章：后道工艺（Back-End-of-Line, BEOL）</h3>
+<p><strong>chapter4.md</strong></p>
+<ul>
+<li>历史回顾：IBM研发铜互连技术的工艺革命</li>
+<li>当代发展：Applied Materials CEO Gary Dickerson与先进材料工程</li>
+<li>金属化工艺</li>
+<li>互连层制作</li>
+<li>钝化层与保护层</li>
+<li>晶圆级封装准备</li>
+</ul>
+<h3 id="_7">第五章：测试与质量控制</h3>
+<p><strong>chapter5.md</strong></p>
+<ul>
+<li>历史回顾：德州仪器Jack Kilby与集成电路可靠性测试</li>
+<li>当代发展：KLA CEO Rick Wallace与AI驱动缺陷检测</li>
+<li>在线工艺监控</li>
+<li>电学测试（CP测试）</li>
+<li>缺陷检测与分析</li>
+<li>良率管理与统计过程控制</li>
+</ul>
+<h3 id="_8">第六章：封装厂建设与封装工艺</h3>
+<p><strong>chapter6.md</strong></p>
+<ul>
+<li>历史回顾：日月光集团张虔生开创封测代工模式</li>
+<li>当代发展：长电科技王新潮与先进封装技术突破</li>
+<li>封装厂选址与设施规划</li>
+<li>晶圆切割与芯片分离</li>
+<li>封装工艺流程</li>
+<li>最终测试与出货</li>
+</ul>
+<h3 id="iphone">第七章：iPhone主芯片诞生全程解析</h3>
+<p><strong>chapter7.md</strong></p>
+<ul>
+<li>历史回顾：乔布斯与苹果自研芯片战略的萌芽</li>
+<li>当代发展：约翰尼·斯洛伊基与苹果硅的技术突破</li>
+<li>iPhone发布周期与芯片开发时间线</li>
+<li>A系列芯片架构演进（A4到A18 Pro）</li>
+<li>从概念设计到量产交付的完整流程</li>
+<li>苹果-台积电战略合作模式分析</li>
+<li>先进制程节点的技术挑战与解决方案</li>
+<li>供应链管理与风险控制策略</li>
+</ul>
+<h2 id="_9">每章结构说明</h2>
+<p>每个章节遵循统一的结构模式：</p>
+<ol>
+<li><strong>开篇段落</strong> - 介绍本章内容和学习目标</li>
+<li><strong>历史回顾</strong> - 相关领域的重要历史事件和关键人物</li>
+<li><strong>当代发展</strong> - 近期技术突破和业界领军人物</li>
+<li><strong>核心内容</strong> - 以文字论述为主，辅以数学公式和ASCII图表</li>
+<li><strong>关键概念总结</strong> - 提炼重要概念和实用公式</li>
+<li><strong>常见陷阱与错误</strong> - 实践中的典型问题和解决方案</li>
+</ol>
+<h2 id="_10">阅读建议</h2>
+<ul>
+<li><strong>顺序阅读</strong>：建议按章节顺序阅读，每章都建立在前章基础上</li>
+<li><strong>重点关注</strong>：注意每章的"关键概念"和"常见陷阱"部分</li>
+<li><strong>实践导向</strong>：结合具体案例理解抽象概念</li>
+<li><strong>数学工具</strong>：善用提供的经验公式和计算方法</li>
+</ul>
+<h2 id="_11">符号说明</h2>
+<ul>
+<li><strong>λ</strong>: 光刻波长</li>
+<li><strong>CD</strong>: 关键尺寸（Critical Dimension）</li>
+<li><strong>DOF</strong>: 景深（Depth of Focus）</li>
+<li><strong>NA</strong>: 数值孔径（Numerical Aperture）</li>
+<li><strong>k₁, k₂</strong>: 工艺因子</li>
+<li><strong>Y</strong>: 良率（Yield）</li>
+<li><strong>D₀</strong>: 缺陷密度</li>
+</ul>
+<hr />
+<p><em>本教程致力于为技术人员提供半导体制造的系统性知识，从理论基础到工程实践，助力理解现代芯片制造的复杂性和精密性。</em></p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第一章：半导体制造基础概念 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

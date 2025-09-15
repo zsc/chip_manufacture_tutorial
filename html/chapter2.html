@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第二章：晶圆厂建设与基础设施</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <ul class="nav-list"><li class=""><a href="index.html">芯片制造全过程教程</a></li><li class=""><a href="chapter1.html">第一章：半导体制造基础概念</a></li><li class="active"><a href="chapter2.html">第二章：晶圆厂建设与基础设施</a></li><li class=""><a href="chapter3.html">第三章：前道工艺（Front-End-of-Line, FEOL）</a></li><li class=""><a href="chapter4.html">第四章：后道工艺（Back-End-of-Line, BEOL）</a></li><li class=""><a href="chapter5.html">第五章：测试与质量控制</a></li><li class=""><a href="chapter6.html">第六章：封装厂建设与封装工艺</a></li><li class=""><a href="chapter7.html">第七章：iPhone主芯片诞生全程解析</a></li><li class=""><a href="CLAUDE.html">Untitled</a></li></ul>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">第二章：晶圆厂建设与基础设施</h1>
+<p>晶圆厂的建设是半导体制造中最为复杂和昂贵的环节之一。一座现代晶圆厂的投资往往超过100亿美元，其建设涉及精密的工程设计、严格的环境控制、复杂的公用工程系统，以及完善的化学品供应链。本章将深入探讨晶圆厂从选址到投产的全过程，帮助读者理解半导体制造基础设施的技术要求和工程挑战。通过学习本章，您将掌握晶圆厂建设的核心原理、关键技术参数，以及实际工程中的经验法则。</p>
+<h2 id="_2">历史回顾：仙童半导体的硅谷开拓与德州仪器的工业化</h2>
+<h3 id="_3">硅谷的诞生：仙童半导体的工业化先驱</h3>
+<p>1957年，八位才华横溢的工程师离开威廉·肖克利的实验室，创立了仙童半导体公司（Fairchild Semiconductor）。这个被肖克利称为"八叛徒"（Traitorous Eight）的团队，在罗伯特·诺伊斯（Robert Noyce）和戈登·摩尔（Gordon Moore）的带领下，不仅发明了集成电路，更重要的是建立了第一套系统化的半导体制造工艺流程。</p>
+<p>仙童半导体在加州帕洛阿尔托建立的第一座现代化晶圆厂，确立了许多至今仍在使用的基础设施标准：</p>
+<p><strong>空气净化系统</strong>：诺伊斯团队发现，即使是微小的灰尘颗粒也会导致器件失效。他们设计了多级过滤系统，将洁净度提升到每立方英尺少于1000个0.5微米以上的颗粒（Class 1000）。这一标准比当时的外科手术室还要严格10倍。</p>
+<p><strong>化学纯度控制</strong>：为了确保硅晶圆的纯度，仙童建立了严格的化学品纯度标准。他们要求硅料纯度达到99.9999999%（9个9），这相当于在一吨硅中杂质含量不超过1毫克。</p>
+<p><strong>温湿度控制</strong>：诺伊斯发现温度波动会影响光刻精度，因此制定了±0.1°C的温度控制标准，湿度控制在45±2%。这些标准至今仍是行业基准。</p>
+<h3 id="_4">德州仪器的工业化突破</h3>
+<p>与此同时，德州仪器（Texas Instruments）在杰克·基尔比（Jack Kilby）的领导下，从另一个角度推动了晶圆厂建设的工业化。1958年基尔比发明集成电路后，德州仪器面临的挑战是如何大规模生产这种复杂的器件。</p>
+<p><strong>模块化生产线设计</strong>：德州仪器开创了模块化生产线概念，将复杂的制造流程分解为标准化的工艺模块。每个模块都有独立的环境控制系统，既保证了工艺稳定性，又便于扩产和维护。</p>
+<p><strong>经济学导向的设计</strong>：基尔比团队建立了第一套半导体制造成本模型，提出了著名的"基尔比定律"：
+$$\text{单位成本} = \frac{\text{固定成本}}{\text{产量}} + \text{变动成本}$$
+这个简单的公式推动了大规模生产的理念，奠定了现代晶圆厂追求规模经济的基础。</p>
+<p><strong>质量控制体系</strong>：德州仪器建立了第一套系统化的半导体质量控制体系，包括统计过程控制（SPC）和缺陷密度追踪。他们发现良率与缺陷密度的关系遵循泊松分布：
+$$Y = e^{-D_0 \cdot A}$$
+其中Y是良率，D₀是缺陷密度，A是芯片面积。这一发现至今仍指导着现代晶圆厂的良率管理。</p>
+<h2 id="_5">当代发展：三星李在镕的全球化布局与中芯国际崛起</h2>
+<h3 id="_6">三星的全球化战略：技术与地缘政治的平衡</h3>
+<p>李在镕接掌三星后，面临着半导体产业日益复杂的地缘政治环境。他提出了"技术主权"战略，通过全球布局来分散风险，同时保持技术领先优势。</p>
+<p><strong>多地分散建厂模式</strong>：三星在韩国平泽建设了世界最大的半导体园区，总投资超过1700亿美元。同时在美国德州奥斯汀、中国西安建立先进制程产线。这种布局遵循了"距离客户1000公里"的经验法则，既降低了物流成本，又规避了贸易风险。</p>
+<p><strong>垂直整合的基础设施</strong>：三星开创了从硅料到封测的全产业链布局。在每个晶圆厂周边50公里范围内，都配套建设了化学品供应商、设备维护中心和物流枢纽。这种"蜘蛛网"式布局将供应链风险降至最低。</p>
+<p><strong>智能制造系统</strong>：李在镕推动了"Industry 4.0"在半导体制造中的应用。三星的S3工厂实现了全自动化生产，从晶圆投入到产品输出，无需人工干预。生产效率比传统工厂提升了30%，缺陷率降低了50%。</p>
+<h3 id="_7">中芯国际的技术突破：本土化与创新的结合</h3>
+<p>中芯国际在梁孟松、蒋尚义等技术专家的带领下，走出了一条独特的发展道路。面对技术封锁和设备限制，中芯展现了remarkable的工程创新能力。</p>
+<p><strong>本土化设备集成</strong>：中芯国际开发了"混合制程"技术，将进口先进设备与国产设备相结合。通过精密的工艺调校，实现了28nm制程的稳定量产。这一成就证明了"设备不是决定因素，工艺才是核心"的理念。</p>
+<p><strong>创新的厂房设计</strong>：中芯国际在上海临港工厂采用了模块化建设理念。整个工厂由标准化的"工艺模块"组成，每个模块占地5000平方米，可以独立运行。这种设计使得产能扩张时间从传统的18个月缩短到12个月。</p>
+<p><strong>人才培养体系</strong>：中芯建立了完整的人才培养体系，从工艺工程师到设备工程师，都有系统化的培训计划。特别是"师带徒"制度，让有经验的台积电和三星工程师将知识传承给大陆工程师，形成了独特的技术文化。</p>
+<h2 id="_8">选址策略与地理因素</h2>
+<p>现代晶圆厂的选址是一个涉及技术、经济、政治多重因素的复杂决策过程。成功的选址不仅要考虑当前的成本效益，还要预判未来10-20年的发展趋势。</p>
+<h3 id="_9">地质条件要求</h3>
+<p><strong>地震稳定性</strong>：晶圆厂内的光刻机精度要求达到纳米级，任何微小的振动都可能导致产品缺陷。因此，选址必须避开地震活跃带。根据industry经验，厂址地震加速度不应超过0.1g，地质条件需要满足以下要求：</p>
+<div class="codehilite"><pre><span></span><code>基岩深度：    &lt; 30m
+承载能力：    &gt; 300 kN/m²
+地下水位：    &gt; 5m 深度
+土壤电阻率：  &gt; 100 Ω·m
+</code></pre></div>
+
+<p><strong>微振动控制</strong>：除了地震，交通、工业活动产生的微振动也需要严格控制。现代晶圆厂要求厂址距离高速公路至少1公里，距离铁路至少2公里。地面振动速度必须小于1μm/s。</p>
+<h3 id="_10">气候与环境因素</h3>
+<p><strong>温湿度稳定性</strong>：理想的晶圆厂选址应该具有稳定的气候条件，以减少HVAC系统的负荷。最佳条件为：</p>
+<ul>
+<li>年平均温度：15-25°C</li>
+<li>日温差：&lt; 10°C</li>
+<li>年相对湿度：40-60%</li>
+<li>降雨量：适中（过多增加洁净室压力，过少影响水资源）</li>
+</ul>
+<p><strong>空气质量</strong>：外界空气质量直接影响洁净室的维护成本。PM2.5浓度应小于35μg/m³，SOx和NOx浓度应分别小于50μg/m³和40μg/m³。</p>
+<h3 id="_11">基础设施配套</h3>
+<p><strong>电力供应</strong>：一座12英寸晶圆厂的用电量相当于一个50万人口城市的用电量（约200-300MW）。选址必须确保：</p>
+<ul>
+<li>双回路电力供应，可靠性99.999%</li>
+<li>电压稳定性±1%</li>
+<li>距离变电站&lt; 5公里</li>
+<li>具备天然气发电备用能力</li>
+</ul>
+<p><strong>水资源</strong>：晶圆厂是用水大户，日用水量达到数万吨。对水资源的要求包括：</p>
+<ul>
+<li>原水总有机碳（TOC）&lt; 2ppm</li>
+<li>金属离子浓度&lt; 10ppb</li>
+<li>水源稳定性（不受季节影响）</li>
+<li>污水处理能力匹配</li>
+</ul>
+<h3 id="_12">人才与产业生态</h3>
+<p><strong>技术人才集聚</strong>：成功的晶圆厂需要大量高技能人才。选址时需要考虑：</p>
+<ul>
+<li>附近高校的微电子专业实力</li>
+<li>现有半导体产业人才基础</li>
+<li>生活成本与薪资竞争力</li>
+<li>国际化程度（吸引海外人才）</li>
+</ul>
+<p><strong>产业链配套</strong>：现代半导体制造高度依赖供应链协同，理想选址应具备：</p>
+<ul>
+<li>2小时车程内有设备供应商服务中心</li>
+<li>1小时车程内有化学品供应商</li>
+<li>完善的物流体系（临近机场/港口）</li>
+<li>相关产业集群效应</li>
+</ul>
+<h3 id="_13">政策与法规环境</h3>
+<p><strong>投资激励政策</strong>：各国政府都制定了半导体产业激励政策，选址时需要综合考虑：</p>
+<ul>
+<li>投资补贴和税收优惠</li>
+<li>土地使用政策</li>
+<li>人才引进政策</li>
+<li>技术转移限制</li>
+</ul>
+<p><strong>环保法规</strong>：晶圆厂涉及大量化学品使用，环保合规成本很高：</p>
+<ul>
+<li>环评审批周期和要求</li>
+<li>排放标准和监管严格程度</li>
+<li>化学品运输和储存规定</li>
+<li>废料处理成本</li>
+</ul>
+<p>根据行业经验，选址决策通常采用加权评分法，各因素权重参考值为：</p>
+<ul>
+<li>地质条件：25%</li>
+<li>基础设施：20%</li>
+<li>人才与产业：20%</li>
+<li>政策环境：15%</li>
+<li>气候环境：10%</li>
+<li>成本因素：10%</li>
+</ul>
+<h2 id="_14">洁净室设计与环境控制</h2>
+<p>洁净室是晶圆厂的心脏，其设计质量直接决定了产品良率和工艺稳定性。现代12英寸晶圆厂的洁净室面积通常超过10万平方米，洁净度要求达到ISO Class 1级别（每立方米空气中直径≥0.1μm的颗粒数量少于10个）。</p>
+<h3 id="_15">洁净室分级与设计原理</h3>
+<p><strong>ISO洁净度分级系统</strong>：
+现代洁净室采用ISO 14644标准进行分级：</p>
+<div class="codehilite"><pre><span></span><code>ISO Class 1:  ≤ 10 particles/m³   (≥0.1μm)
+ISO Class 2:  ≤ 100 particles/m³  (≥0.1μm)
+ISO Class 3:  ≤ 1,000 particles/m³(≥0.1μm)
+ISO Class 4:  ≤ 10,000 particles/m³(≥0.1μm)
+ISO Class 5:  ≤ 100,000 particles/m³(≥0.1μm)
+</code></pre></div>
+
+<p>不同工艺区域的洁净度要求：</p>
+<ul>
+<li>光刻区域：ISO Class 1</li>
+<li>薄膜工艺：ISO Class 2-3</li>
+<li>刻蚀工艺：ISO Class 3-4</li>
+<li>清洗区域：ISO Class 4-5</li>
+</ul>
+<p><strong>气流组织设计</strong>：洁净室采用单向流（Unidirectional Flow）设计，气流从天花板HEPA过滤器垂直向下流动，经过格栅地板回风。关键设计参数：</p>
+<ul>
+<li>送风速度：0.3-0.5 m/s（Class 1区域）</li>
+<li>换气次数：300-600次/小时</li>
+<li>压差梯度：洁净区相对外界正压10-15Pa</li>
+<li>温度控制：22±0.1°C</li>
+<li>湿度控制：45±2% RH</li>
+</ul>
+<h3 id="hvac">HVAC系统设计</h3>
+<p><strong>多级过滤系统</strong>：</p>
+<div class="codehilite"><pre><span></span><code>预过滤器 → 中效过滤器 → 高效过滤器 → 超高效过滤器
+(G4级)    (F7级)      (H13级)     (U15级)
+30%       85%        99.97%      99.9995%
+</code></pre></div>
+
+<p>过滤效率计算公式：
+$$\eta_{total} = 1 - \prod_{i=1}^{n}(1-\eta_i)$$
+<strong>空调负荷计算</strong>：洁净室空调负荷主要包括：</p>
+<ol>
+<li>
+<p><strong>显热负荷</strong>：
+   - 工艺设备散热：200-400 W/m²
+   - 照明散热：10-15 W/m²
+   - 人员散热：100 W/person
+   - 围护结构传热：依据建筑热工计算</p>
+</li>
+<li>
+<p><strong>潜热负荷</strong>：
+   - 人员湿负荷：50 g/h·person
+   - 工艺湿负荷：varies by process</p>
+</li>
+<li>
+<p><strong>新风负荷</strong>：按人员需求计算，一般30m³/h·person</p>
+</li>
+</ol>
+<p><strong>冗余设计原则</strong>：HVAC系统采用N+1或N+2冗余设计：</p>
+<ul>
+<li>冷水机组：3×50%配置（正常运行两台，一台备用）</li>
+<li>空调箱：2×100%配置</li>
+<li>风机：变频控制，自动切换</li>
+<li>过滤器：在线更换系统，不停产维护</li>
+</ul>
+<h3 id="amc">分子级污染控制（AMC）</h3>
+<p>除了颗粒污染，分子级污染（Airborne Molecular Contamination）对先进制程的影响日益严重。AMC主要包括：</p>
+<p><strong>酸性气体</strong>：</p>
+<ul>
+<li>SOx (硫氧化物)：腐蚀金属互连</li>
+<li>NOx (氮氧化物)：形成氮化物缺陷</li>
+<li>卤素化合物：腐蚀硅表面</li>
+</ul>
+<p><strong>有机污染物</strong>：</p>
+<ul>
+<li>硅氧烷：形成不挥发残留物</li>
+<li>增塑剂：影响光刻胶性能</li>
+<li>溶剂蒸汽：污染化学品纯度</li>
+</ul>
+<p><strong>控制策略</strong>：</p>
+<ol>
+<li><strong>源头控制</strong>：选择低排放材料，严格限制AMC源</li>
+<li><strong>化学过滤</strong>：采用活性炭、氨分解器等化学过滤器</li>
+<li><strong>监测系统</strong>：实时监测关键分子污染物浓度</li>
+</ol>
+<p>AMC控制标准（ppb级别）：</p>
+<div class="codehilite"><pre><span></span><code>SOx:        &lt; 1 ppb
+NOx:        &lt; 1 ppb
+NH₃:        &lt; 5 ppb
+有机化合物:  &lt; 10 ppb
+</code></pre></div>
+
+<h3 id="esd">静电控制与ESD防护</h3>
+<p>半导体器件对静电极其敏感，特别是先进制程中的栅氧化层厚度仅几个原子层。静电放电（ESD）可能造成器件永久损伤。</p>
+<p><strong>静电产生机制</strong>：</p>
+<ul>
+<li>摩擦起电：人员走动、设备运转</li>
+<li>分离起电：材料表面分离</li>
+<li>感应起电：外电场作用</li>
+</ul>
+<p><strong>防静电设计要求</strong>：</p>
+<ol>
+<li>
+<p><strong>地面系统</strong>：
+   - 防静电地板：表面电阻10⁶-10⁹Ω
+   - 接地网格：每3m×3m设接地点
+   - 接地电阻：&lt; 1Ω</p>
+</li>
+<li>
+<p><strong>人员防护</strong>：
+   - 防静电服装：表面电阻10⁶-10¹²Ω
+   - 防静电鞋：电阻10⁵-10⁸Ω
+   - 腕带接地：1MΩ限流电阻</p>
+</li>
+<li>
+<p><strong>设备接地</strong>：
+   - 所有金属设备可靠接地
+   - 移动设备使用接地链
+   - 气体管路防静电设计</p>
+</li>
+</ol>
+<p><strong>湿度控制的重要性</strong>：相对湿度与静电积累密切相关：</p>
+<ul>
+<li>RH &lt; 30%：静电积累严重</li>
+<li>RH 45-55%：最佳控制范围</li>
+<li>RH &gt; 60%：腐蚀风险增加</li>
+</ul>
+<p>静电电位控制标准：</p>
+<div class="codehilite"><pre><span></span><code>人体电位:     &lt; ±100V
+设备电位:     &lt; ±50V
+绝缘材料:     &lt; ±200V
+</code></pre></div>
+
+<h2 id="_16">公用工程系统（水、电、气）</h2>
+<p>现代晶圆厂的公用工程系统规模巨大，其投资占总投资的30-40%。系统的稳定性和可靠性直接关系到生产连续性和产品质量。</p>
+<h3 id="_17">工艺用水系统</h3>
+<p>半导体制造对水质要求极高，一座12英寸晶圆厂日用超纯水量达2-4万吨。水质标准比饮用水严格1000倍以上。</p>
+<p><strong>超纯水水质标准</strong>：</p>
+<div class="codehilite"><pre><span></span><code>电阻率:       &gt; 18.2 MΩ·cm
+TOC:         &lt; 1 ppb
+颗粒(&gt;0.1μm): &lt; 0.5 个/mL
+细菌:        &lt; 0.1 CFU/mL
+内毒素:      &lt; 0.03 EU/mL
+金属离子:    &lt; 10 ppt (各种离子)
+</code></pre></div>
+
+<p><strong>水处理工艺流程</strong>：</p>
+<div class="codehilite"><pre><span></span><code>原水 → 预处理 → 反渗透 → 电脱盐 → 精抛光 → UV杀菌 → 超滤 → 供水管网
+     ↓         ↓       ↓       ↓       ↓       ↓
+   澄清沉淀   去除95%   去除99%   最终精制  灭菌   除颗粒
+   调节pH     溶解物    离子     到ppb级
+</code></pre></div>
+
+<p><strong>关键技术参数</strong>：</p>
+<ol>
+<li>
+<p><strong>反渗透（RO）系统</strong>：
+   - 操作压力：1.5-2.5 MPa
+   - 回收率：75-85%
+   - 脱盐率：&gt;99%
+   - 膜元件：聚酰胺复合膜</p>
+</li>
+<li>
+<p><strong>电脱盐（EDI）系统</strong>：
+   - 操作电压：300-600V
+   - 产水电阻率：&gt;15 MΩ·cm
+   - 回收率：90-95%
+   - 树脂再生：连续电再生</p>
+</li>
+<li>
+<p><strong>抛光混床</strong>：
+   - 树脂：超纯核级树脂
+   - 流速：20-40 BV/h
+   - 出水电阻率：&gt;18.2 MΩ·cm
+   - 更换周期：根据电阻率下降确定</p>
+</li>
+</ol>
+<p><strong>分配系统设计</strong>：</p>
+<ul>
+<li>环路设计：消除死角，保证水质</li>
+<li>流速控制：&gt;1.2 m/s，防止细菌滋生</li>
+<li>材质：316L不锈钢，电抛光内表面</li>
+<li>阀门：隔膜阀，减少污染风险</li>
+</ul>
+<p>超纯水系统的经济模型：
+$$\text{单位用水成本} = \frac{\text{设备折旧} + \text{运营成本}}{\text{年产水量}}$$
+典型成本构成：</p>
+<ul>
+<li>设备投资：3-5元/吨·日产能</li>
+<li>电耗：2-3 kWh/吨</li>
+<li>药剂费：0.5-1元/吨</li>
+<li>人工维护：0.2-0.5元/吨</li>
+</ul>
+<h3 id="_18">电力系统</h3>
+<p><strong>负荷特性分析</strong>：
+晶圆厂电力负荷构成及特点：</p>
+<ol>
+<li>
+<p><strong>工艺设备负荷</strong>（60-70%）：
+   - 光刻机：高精度、恒功率
+   - 刻蚀机：脉冲负荷、功率因数低
+   - 炉管：恒温控制、负荷稳定
+   - 离子注入：高压脉冲负荷</p>
+</li>
+<li>
+<p><strong>HVAC系统负荷</strong>（20-25%）：
+   - 冷水机组：季节性变化
+   - 风机：恒速运行
+   - 加热器：间歇运行</p>
+</li>
+<li>
+<p><strong>照明与其他负荷</strong>（10-15%）：
+   - 洁净室照明：连续运行
+   - 办公区域：常规负荷
+   - 应急系统：备用电源</p>
+</li>
+</ol>
+<p><strong>供电可靠性要求</strong>：
+现代晶圆厂要求供电可靠性达到99.999%（5个9），年停电时间不超过5.26分钟。</p>
+<p>供电系统架构：</p>
+<div class="codehilite"><pre><span></span><code>电网 → 主变电站 → 厂内高压环网 → 降压变电所 → 低压配电 → 用电设备
+     ↓
+   备用电源(燃气轮机)
+</code></pre></div>
+
+<p><strong>UPS系统设计</strong>：
+关键设备采用UPS保护，设计要求：</p>
+<ul>
+<li>在线式双变换UPS</li>
+<li>冗余配置：N+1或2N</li>
+<li>后备时间：15-30分钟</li>
+<li>电池类型：VRLA或锂电池</li>
+</ul>
+<p>UPS容量计算：
+$$P_{UPS} = \frac{P_{load}}{\eta_{UPS}} \times K_{simultaneous} \times K_{future}$$
+其中：</p>
+<ul>
+<li>P_load：负荷功率</li>
+<li>η_UPS：UPS效率（90-95%）</li>
+<li>K_simultaneous：同时系数（0.8-1.0）</li>
+<li>K_future：发展系数（1.2-1.5）</li>
+</ul>
+<p><strong>电能质量控制</strong>：
+半导体设备对电能质量要求严格：</p>
+<ul>
+<li>电压波动：±1%</li>
+<li>频率偏差：±0.1Hz</li>
+<li>谐波畸变率：&lt;3%</li>
+<li>三相不平衡度：&lt;1%</li>
+</ul>
+<p>采用以下设备改善电能质量：</p>
+<ul>
+<li>有源滤波器：消除谐波</li>
+<li>动态电压调节器（DVR）：稳定电压</li>
+<li>静止同步补偿器（STATCOM）：平衡无功</li>
+</ul>
+<h3 id="_19">特种气体系统</h3>
+<p>半导体制造需要几十种特种气体，纯度要求极高，系统设计复杂。</p>
+<p><strong>气体分类及用途</strong>：</p>
+<ol>
+<li>
+<p><strong>载气（Carrier Gas）</strong>：
+   - 氮气（N₂）：纯度99.999%，载气、保护气
+   - 氩气（Ar）：纯度99.998%，溅射、退火保护
+   - 氦气（He）：纯度99.995%，检漏、冷却</p>
+</li>
+<li>
+<p><strong>工艺气体（Process Gas）</strong>：
+   - 硅烷（SiH₄）：沉积硅膜
+   - 氨气（NH₃）：氮化硅沉积
+   - 氢气（H₂）：还原、退火</p>
+</li>
+<li>
+<p><strong>刻蚀气体（Etch Gas）</strong>：
+   - 氟化物（CF₄、CHF₃、C₄F₈）：介质刻蚀
+   - 氯化物（Cl₂、BCl₃、HCl）：金属刻蚀
+   - 溴化物（HBr）：硅刻蚀</p>
+</li>
+</ol>
+<p><strong>供气系统设计原理</strong>：</p>
+<ol>
+<li><strong>分级供应</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>气源 → 一级减压 → 管网输送 → 二级减压 → 三级减压 → 用气点
+     ↓         ↓          ↓         ↓
+   储存区      输送区      分配区     使用区
+</code></pre></div>
+
+<ol start="2">
+<li>
+<p><strong>压力等级</strong>：
+   - 一级压力：1.0-1.5 MPa（管网输送）
+   - 二级压力：0.3-0.5 MPa（区域分配）
+   - 三级压力：0.1-0.3 MPa（设备用气）</p>
+</li>
+<li>
+<p><strong>流量控制</strong>：
+质量流量控制器（MFC）实现精确流量控制：
+$$Q = C_v \sqrt{\frac{\Delta P \times \rho}{1}}$$
+其中：</p>
+</li>
+</ol>
+<ul>
+<li>Q：体积流量</li>
+<li>C_v：流量系数</li>
+<li>ΔP：压差</li>
+<li>ρ：气体密度</li>
+</ul>
+<p><strong>安全设计要求</strong>：</p>
+<p>特种气体多为有毒、易燃、腐蚀性气体，安全设计至关重要：</p>
+<ol>
+<li>
+<p><strong>泄漏检测</strong>：
+   - 连续监测：1ppm检测精度
+   - 报警设置：25%LEL或TLV值
+   - 自动切断：检测到泄漏立即停气</p>
+</li>
+<li>
+<p><strong>紧急处理</strong>：
+   - 洗涤塔：处理酸性/碱性气体
+   - 燃烧器：处理可燃气体
+   - 稀释排放：处理惰性气体</p>
+</li>
+<li>
+<p><strong>个人防护</strong>：
+   - 正压式空气呼吸器
+   - 化学防护服
+   - 洗眼器、紧急冲淋</p>
+</li>
+</ol>
+<p>气体纯度对良率的影响可用经验公式表示：
+$$\Delta Y = -k \times \log(1 + C_{impurity})$$</p>
+<p>其中：</p>
+<ul>
+<li>ΔY：良率损失</li>
+<li>k：敏感系数（0.1-1.0）</li>
+<li>C_impurity：杂质浓度</li>
+</ul>
+<p>这解释了为什么要投入巨资保证气体纯度。</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link prev">← 第一章：半导体制造基础概念</a><a href="chapter3.html" class="nav-link next">第三章：前道工艺（Front-End-of-Line, FEOL） →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
